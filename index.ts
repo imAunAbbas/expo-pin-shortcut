@@ -11,7 +11,7 @@ interface AppShortcutNative {
   }): Promise<boolean>;
 }
 
-const native = requireOptionalNativeModule<AppShortcutNative>('AppShortcut');
+const native = requireOptionalNativeModule<AppShortcutNative>('ExpoPinShortcut');
 
 export interface PinShortcutInput {
   /** Stable identifier for the shortcut. Re-used IDs replace the existing pin. */

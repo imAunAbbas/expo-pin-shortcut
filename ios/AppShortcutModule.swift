@@ -5,7 +5,7 @@ import ExpoModulesCore
 // cross-platform. See the README for rationale.
 public class AppShortcutModule: Module {
   public func definition() -> ModuleDefinition {
-    Name("AppShortcut")
+    Name("ExpoPinShortcut")
 
     Function("isSupported") {
       return false

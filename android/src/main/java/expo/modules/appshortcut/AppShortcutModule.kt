@@ -37,7 +37,7 @@ class PinShortcutOptions : Record {
 
 class AppShortcutModule : Module() {
   override fun definition() = ModuleDefinition {
-    Name("AppShortcut")
+    Name("ExpoPinShortcut")
 
     Function("isSupported") {
       val ctx = appContext.reactContext ?: return@Function false
@@ -105,7 +105,7 @@ class AppShortcutModule : Module() {
   }
 
   companion object {
-    private const val TAG = "AppShortcut"
+    private const val TAG = "ExpoPinShortcut"
   }
 
   private fun buildIcon(ctx: Context, iconUrl: String?): IconCompat {

@@ -1,6 +1,6 @@
-# @aun-abbas/expo-pin-shortcut
+# expo-pin-shortcut
 
-[![npm](https://img.shields.io/npm/v/@aun-abbas/expo-pin-shortcut.svg)](https://www.npmjs.com/package/@aun-abbas/expo-pin-shortcut)
+[![npm](https://img.shields.io/npm/v/expo-pin-shortcut.svg)](https://www.npmjs.com/package/expo-pin-shortcut)
 [![Android](https://img.shields.io/badge/Android-✓-green)](#)
 [![iOS](https://img.shields.io/badge/iOS-no--op-lightgrey)](#ios)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -8,6 +8,8 @@
 Pin a shortcut to the Android home screen from your Expo or React Native app — like Chrome's "Add to Home Screen" for websites, but invokable from your own app for arbitrary deep links.
 
 > **Android-only by design.** iOS does not provide a programmatic API for adding home screen icons. On iOS this module's `pin()` throws `E_UNSUPPORTED` and `isSupported()` returns `false`. See [iOS](#ios) below for the rationale.
+
+> **Renamed:** this package was previously published as `@aun-abbas/expo-pin-shortcut`. See [Migrating from `@aun-abbas/expo-pin-shortcut`](#migrating-from-aun-abbasexpo-pin-shortcut).
 
 ## Pinned shortcut vs. App shortcut
 
@@ -20,7 +22,7 @@ It does **not** create *app shortcuts* (the menu that pops up when long-pressing
 ### Expo
 
 ```sh
-yarn add @aun-abbas/expo-pin-shortcut
+yarn add expo-pin-shortcut
 npx expo prebuild --clean
 yarn android
 ```
@@ -30,17 +32,35 @@ The module autolinks via Expo's module system. No manual configuration needed.
 ### Bare React Native (without Expo)
 
 ```sh
-yarn add @aun-abbas/expo-pin-shortcut
+yarn add expo-pin-shortcut
 npx install-expo-modules    # only the first time you add an Expo module
 cd android && ./gradlew assembleDebug
 ```
 
 `npx install-expo-modules` installs `expo` + `expo-modules-core` and wires up the autolinking. Once installed, all Expo modules (including this one) work in a bare RN project.
 
+## Migrating from `@aun-abbas/expo-pin-shortcut`
+
+Version `0.3.0` is the first release under the new name. The JS API (`appShortcut.isSupported()` / `appShortcut.pin()`) is unchanged.
+
+```sh
+yarn remove @aun-abbas/expo-pin-shortcut
+yarn add expo-pin-shortcut
+```
+
+```diff
+- import { appShortcut } from '@aun-abbas/expo-pin-shortcut';
++ import { appShortcut } from 'expo-pin-shortcut';
+```
+
+Then rebuild the native app (`npx expo prebuild --clean` for Expo, or re-run `pod install` and a Gradle build for bare React Native). A JS reload alone is not enough: the native module is now registered as `ExpoPinShortcut` (was `AppShortcut`) and the iOS pod is now `ExpoPinShortcut`.
+
+Shortcuts users already pinned with `0.2.0` keep working — the shortcut host activity's class name is unchanged.
+
 ## Usage
 
 ```ts
-import { appShortcut } from '@aun-abbas/expo-pin-shortcut';
+import { appShortcut } from 'expo-pin-shortcut';
 
 if (appShortcut.isSupported()) {
   try {
