@@ -1,7 +1,7 @@
 apply plugin: 'com.android.library'
 
 group = 'expo.modules.appshortcut'
-version = '1.0.0'
+version = '0.3.0'
 
 def expoModulesCorePlugin = new File(project(":expo-modules-core").projectDir.absolutePath, "ExpoModulesCorePlugin.gradle")
 apply from: expoModulesCorePlugin
@@ -14,9 +14,9 @@ android {
   namespace "expo.modules.appshortcut"
   defaultConfig {
     versionCode 1
-    versionName "1.0.0"
+    versionName "0.3.0"
   }
-  lintOptions {
+  lint {
     abortOnError false
   }
 }
